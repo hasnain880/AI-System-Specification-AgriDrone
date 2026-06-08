@@ -1,0 +1,51 @@
+{
+    "system_name": "Agricultural Monitoring Drone",
+    "peas": {
+        "performance_measures": [
+            "disease_detection_precision",
+            "false_negative_rate",
+            "area_coverage_per_hour",
+            "battery_flight_time"
+        ],
+        "environment": "Open agricultural farmland with varying weather and physical obstacles",
+        "actuators": [
+            "flight_motors",
+            "motorized_camera_gimbal",
+            "telemetry_antenna"
+        ],
+        "sensors": [
+            "high_res_RGB_camera",
+            "multispectral_sensor",
+            "GPS_module",
+            "LiDAR",
+            "IMU"
+        ]
+    },
+    "environment_classification": {
+        "observability": {
+            "choice": "Partially Observable",
+            "justification": "The drone cannot see under dense plant canopies or roots where diseases may originate."
+        },
+        "agents": {
+            "choice": "Single-agent",
+            "justification": "The drone operates independently without coordinating with other AI entities."
+        },
+        "determinism": {
+            "choice": "Stochastic",
+            "justification": "Weather conditions like wind and lighting introduce unpredictable variations into the state."
+        },
+        "continuity": {
+            "choice": "Sequential",
+            "justification": "Current flight decisions directly impact future battery levels and remaining coverage capabilities."
+        },
+        "stability": {
+            "choice": "Dynamic",
+            "justification": "The environment changes while the drone operates, such as shifting shadows and moving crops."
+        },
+        "state_space": {
+            "choice": "Continuous",
+            "justification": "The drone maneuvers through 3D space with fluid speed and captures continuous visual data."
+        }
+    },
+    "utility_function": "U = (W_acc * Accuracy) + (W_cov * Coverage) - (W_egy * Energy)"
+}
