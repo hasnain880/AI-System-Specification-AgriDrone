@@ -2,23 +2,22 @@
     "system_name": "Agricultural Monitoring Drone",
     "peas": {
         "performance_measures": [
-            "disease_detection_precision",
-            "false_negative_rate",
+            "disease_detection_accuracy",
+            "false_alarm_rate",
             "area_coverage_per_hour",
-            "battery_flight_time"
+            "battery_efficiency"
         ],
         "environment": "Open agricultural farmland with varying weather and physical obstacles",
         "actuators": [
-            "flight_motors",
-            "motorized_camera_gimbal",
-            "telemetry_antenna"
+            "propeller_motors",
+            "motorized_camera_gimbal"
         ],
         "sensors": [
-            "high_res_RGB_camera",
+            "high_res_rgb_camera",
             "multispectral_sensor",
-            "GPS_module",
-            "LiDAR",
-            "IMU"
+            "gps_module",
+            "lidar",
+            "imu"
         ]
     },
     "environment_classification": {
@@ -34,7 +33,7 @@
             "choice": "Stochastic",
             "justification": "Weather conditions like wind and lighting introduce unpredictable variations into the state."
         },
-        "continuity": {
+        "episodes": {
             "choice": "Sequential",
             "justification": "Current flight decisions directly impact future battery levels and remaining coverage capabilities."
         },
@@ -42,10 +41,10 @@
             "choice": "Dynamic",
             "justification": "The environment changes while the drone operates, such as shifting shadows and moving crops."
         },
-        "state_space": {
+        "continuity": {
             "choice": "Continuous",
             "justification": "The drone maneuvers through 3D space with fluid speed and captures continuous visual data."
         }
     },
-    "utility_function": "U = (W_acc * Accuracy) + (W_cov * Coverage) - (W_egy * Energy)"
+    "utility_function": "U = (W_acc * Detection_Accuracy) + (W_cov * Area_Covered) - (W_egy * Energy_Consumption)"
 }
